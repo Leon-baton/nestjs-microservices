@@ -1,0 +1,68 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "npm",
+            "script": "start:notification-service",
+            "path": "apps/notification-service",
+            "problemMatcher": [],
+            "label": "notification-service start",
+            "detail": "npm run start:notification-service",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "type": "npm",
+            "script": "dev:notification-service",
+            "path": "apps/notification-service",
+            "problemMatcher": [],
+            "label": "notification-service start:watch",
+            "detail": "npm run dev:notification-service",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "type": "npm",
+            "script": "start:api-gateway",
+            "path": "apps/api-gateway",
+            "problemMatcher": [],
+            "label": "api-gateway start",
+            "detail": "npm run start:api-gateway",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "type": "npm",
+            "script": "dev:api-gateway",
+            "path": "apps/api-gateway",
+            "problemMatcher": [],
+            "label": "api-gateway start:watch",
+            "detail": "npm run dev:api-gateway",
+            "isBackground": true,
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
+            "label": "Run All Services",
+            "dependsOn": ["api-gateway start", "notification-service start"],
+            "dependsOrder": "parallel"
+        },
+        {
+            "label": "Run All Services (watch)",
+            "dependsOn": ["api-gateway start:watch", "notification-service start:watch"],
+            "dependsOrder": "parallel",
+            "problemMatcher": ["$lessc"]
+        }
+    ]
+}
